@@ -1,0 +1,34 @@
+<!--{# 1. Le decimos a Django que herede toda la estructura, menú y estilos de base.html #}-->
+{% extends 'base.html' %}
+
+<!--{# 2. Rellenamos el hueco del título que va a aparecer arriba en la pestaña del navegador #}-->
+{% block titulo %}
+   <!----> {# Traemos la variable 'titulo' que creamos en el contexto de views.py #}-->
+    {{ titulo }}
+{% endblock %}
+
+<!--{# 3. Rellenamos el bloque principal con lo que se va a ver en el cuerpo de la página #}-->
+{% block contenido %}
+    <div class="container mt-4">
+        
+      <!--  {# Mostramos el título principal en un encabezado gigante (H1) #}-->
+        <h1>{{ titulo }}</h1>
+        
+        <p class="text-muted">Integrantes del equipo de trabajo:</p>
+        
+        <!--{# Creamos una lista ordenada visualmente con clases de Bootstrap (que ya vienen en base.html) #}-->
+        <ul class="list-group col-md-6">
+            
+  <!--{# Arranca el bucle FOR: va a recorrer la lista de nombres uno por uno #}-->
+            {% for item in lista %}
+                
+                <!--{# Por cada vuelta, crea un ítem de lista (li) y dibuja el nombre adentro #}-->
+                <li class="list-group-item list-group-item-action">
+                    {{ item }} <!--{# Acá se imprime 'Alexander', después 'Ben', etc. #}-->
+                </li>
+                
+            {% endfor %}<!-- {# Es obligatorio cerrar el bucle, sino Django se rompe por completo #}-->
+            
+        </ul>
+    </div>
+{% endblock %}
